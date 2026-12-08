@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { artist } from "@/content/artist";
 import { shortDate } from "@/lib/gigs";
 import { PlayButton } from "./PlayButton";
@@ -5,14 +6,33 @@ import { Pulse } from "./Pulse";
 
 export function Hero() {
   const latest = artist.mixes[0];
-  // Fit the name to the viewport width whatever its length.
-  const vw = Math.min(27, 150 / Math.max(artist.name.length, 3));
+  // Fit the name to the viewport width whatever its length — kept smaller/tighter now that a photo sits behind it.
+  const vw = Math.min(15, 95 / Math.max(artist.name.length, 3));
+  const heroPhoto = artist.photos[1] ?? artist.photos[0];
 
   return (
     <section
       aria-label="Introduction"
-      className="shell relative flex min-h-[100svh] flex-col justify-between pb-6 pt-[calc(var(--nav-h)+1.25rem)]"
+      className="shell relative flex min-h-[100svh] flex-col justify-between overflow-hidden pb-6 pt-[calc(var(--nav-h)+1.25rem)]"
     >
+      {heroPhoto && (
+        <div className="pointer-events-none absolute inset-0 -z-10">
+          <div className="grain relative h-full w-full overflow-hidden">
+            <Image
+              src={heroPhoto.src}
+              alt={heroPhoto.alt}
+              fill
+              priority
+              sizes="100vw"
+              className="object-cover object-[75%_20%] grayscale contrast-125 opacity-45"
+            />
+          </div>
+          {/* Dark gradient so copy on the left stays fully legible, photo reveals more toward the right */}
+          <div className="absolute inset-0 bg-gradient-to-r from-bg via-bg/85 to-bg/20" />
+          <div className="absolute inset-0 bg-gradient-to-t from-bg via-transparent to-bg/40" />
+        </div>
+      )}
+
       <div className="meta flex justify-between gap-4 text-muted">
         <p>
           {artist.city}, {artist.country}
