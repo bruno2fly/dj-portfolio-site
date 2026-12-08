@@ -17,19 +17,27 @@ export function Hero() {
     >
       {heroPhoto && (
         <div className="pointer-events-none absolute inset-0 -z-10">
-          <div className="grain relative h-full w-full overflow-hidden">
+          {/* Smaller framed photo, right side only — masked on its left edge so it blends into the dark background instead of a hard cut */}
+          <div
+            className="grain absolute right-0 top-[8%] h-[62%] w-[34%] min-w-[260px] overflow-hidden md:top-[6%] md:h-[72%]"
+            style={{
+              WebkitMaskImage: "linear-gradient(to right, transparent, black 38%)",
+              maskImage: "linear-gradient(to right, transparent, black 38%)",
+            }}
+          >
             <Image
               src={heroPhoto.src}
               alt={heroPhoto.alt}
               fill
               priority
-              sizes="100vw"
-              className="object-cover object-[75%_20%] grayscale contrast-125 opacity-45"
+              sizes="34vw"
+              className="object-cover object-[50%_22%] grayscale contrast-125 opacity-90"
             />
+            {/* Gentle overlay fx mixing with the picture itself, darker at the very top/bottom edges */}
+            <div className="absolute inset-0 bg-gradient-to-b from-bg/35 via-transparent to-bg/50" />
           </div>
-          {/* Dark gradient so copy on the left stays fully legible, photo reveals more toward the right */}
-          <div className="absolute inset-0 bg-gradient-to-r from-bg via-bg/85 to-bg/20" />
-          <div className="absolute inset-0 bg-gradient-to-t from-bg via-transparent to-bg/40" />
+          {/* Solid dark field behind the name / left side of the hero */}
+          <div className="absolute inset-0 bg-gradient-to-r from-bg from-55% via-bg/70 to-transparent" />
         </div>
       )}
 
