@@ -75,22 +75,22 @@ export type Social = {
 
 export const artist = {
   /* ── Identity ─────────────────────────────────────────── */
-  name: "Halden",
-  genre: "Minimal / Techno",
-  subStyle: "Hypnotic, deep minimal",
-  city: "Miami",
+  name: "Bruno Limma",
+  genre: "Deep, hypnotic electronic", // TODO Bruno: confirm an exact genre tag (Techno/House/Minimal/etc) — not stated in your bio, paraphrased for now
+  subStyle: "Precise selection, immersive floors",
+  city: "New York",
   country: "US",
-  coordinates: "25.7617° N, 80.1918° W",
+  coordinates: "40.7128° N, 74.0060° W",
   /** IANA timezone, used to decide when a gig becomes "past" */
   timezone: "America/New_York",
   oneLiner:
-    "Miami-based DJ playing hypnotic, stripped-back minimal for late-night floors.",
+    "Brazilian-born, New York-based DJ and producer playing deep, hypnotic sets across South America, Europe and the USA.",
   /** One-line positioning used on the EPK */
   positioning:
-    "Long-form, low-light minimal techno: patient blends, dry drums and a floor that stays locked until close.",
-  bookingEmail: "booking@your-domain.com",
+    "Deep, hypnotic grooves with precise selection — immersive sets built for discerning dance floors worldwide.",
+  bookingEmail: "booking@your-domain.com", // TODO Bruno: send me the real booking inbox to use
   /** Used when NEXT_PUBLIC_SITE_URL is not set */
-  siteUrl: "https://www.your-domain.com",
+  siteUrl: "https://dj-site-three.vercel.app",
 
   /* ── Look ─────────────────────────────────────────────── */
   theme: {
@@ -104,140 +104,54 @@ export const artist = {
   bio: {
     /** ~60 words */
     short:
-      "Halden plays minimal techno the slow way: long blends, dry percussion and basslines that move a room without raising their voice. Based in Miami and shaped by years of after-hours sets, the sound sits between hypnotic loop techno and deep rominimal. Recent seasons include a residency at Kiln and guest slots across Europe and Latin America.",
-    /** Each string is one paragraph */
+      "Bruno Limma is a DJ, producer and vinyl collector, born and raised in Brazil and now based in New York. His sets blend deep, hypnotic grooves with precise selection, performing across Brazil, Argentina, Berlin and beyond at some of the most respected clubs and events in South America, Europe and the USA.",
+    /** Each string is one paragraph, verbatim from Bruno */
     long: [
-      "Halden plays minimal techno the slow way: long blends, dry percussion and basslines that move a room without raising their voice. Based in Miami and shaped by years of after-hours sets, the sound sits between hypnotic loop techno and deep rominimal.",
-      "A resident at Kiln since 2024, Halden is known for extended closing sets, often four hours or more, built almost entirely from vinyl-only pressings, unreleased edits and tool tracks that rarely leave the booth. The approach is functional rather than showy: three decks, minimal effects, and a preference for letting two records run together for minutes at a time.",
-      "Outside the residency, recent dates have included guest slots in Berlin, Barcelona, Amsterdam and Bogotá, a monthly show on Low Tide Radio, and a first EP of loop-driven club tracks on Halde Records. A second record is due in 2027.",
+      "Bruno Limma is a DJ, producer, and vinyl collector. Born and raised in Brazil, he became captivated with electronic music production and DJ’ing at an early age. Before long, Bruno had a bag full of original tracks, performing regularly across Brazil, Argentina, and Berlin.",
+      "Now based in New York, Bruno continues to produce and perform at some of the most respected clubs and events across South America, Europe, and the USA. His sets blend deep, hypnotic grooves with precise selection, creating immersive experiences for dance floors worldwide.",
+      "With acclaimed releases on respected labels and a relentless dedication to his craft, Bruno’s passion and hard work have inspired audiences everywhere. Whether behind the decks or in the studio, he delivers unforgettable music for the most discerning crowds.",
     ],
   },
 
-  highlights: [
-    "Resident, Kiln (Miami), 2024 to present",
-    "Closing set, Unterdeck (Berlin), 2026",
-    "Support for label showcases at Sala Norte (Barcelona) and Hall B (Amsterdam)",
-    "\"Static Drift\" EP, Halde Records (HLD 004), 2026",
-    "Monthly show on Low Tide Radio since 2025",
-  ],
+  // TODO Bruno: highlights are placeholder-free for now — send real residencies/releases/press mentions to add here
+  highlights: [] as string[],
 
-  /** Venue / club names shown as social proof in About */
+  /** Venue / club names shown as social proof in About. TODO Bruno: send more real venues to add */
   venues: [
-    "Kiln",
-    "Unterdeck",
-    "Sala Norte",
-    "Hall B",
-    "Basement 9",
-    "Club Pendel",
-    "Máquina",
+    "Open Air Club",
   ],
 
   /* ── Mixes ────────────────────────────────────────────── */
   /** The FIRST mix is the "latest mix" played from the hero button. */
-  mixes: [
-    {
-      id: "kiln-closing",
-      title: "Kiln Closing Set",
-      date: "2026-11-14",
-      duration: "1:58:40",
-      bpm: "126–129",
-      recordedAt: "Kiln, Miami",
-      platform: "soundcloud",
-      url: "https://soundcloud.com/your-handle/kiln-closing-set",
-      audioSrc: "/audio/placeholder-loop.mp3",
-      tracklist: [
-        { time: "00:00:00", artist: "Orlen", title: "Paper Room", label: "Halde" },
-        { time: "00:07:45", artist: "M. Sarto", title: "Untitled B2", label: "Vinyl only" },
-        { time: "00:15:20", artist: "Davor Ilic", title: "Slow Machine", label: "Kontur" },
-        { time: "00:24:10", artist: "ID", title: "ID" },
-        { time: "00:33:05", artist: "Nuria Vale", title: "Dry Season (Tool)", label: "Pendel" },
-        { time: "00:42:30", artist: "Halden", title: "Static Drift", label: "Halde" },
-      ],
-    },
-    {
-      id: "low-tide-017",
-      title: "Low Tide Radio 017",
-      date: "2026-10-02",
-      duration: "1:00:12",
-      bpm: "125",
-      recordedAt: "Studio mix",
-      platform: "soundcloud",
-      url: "https://soundcloud.com/your-handle/low-tide-radio-017",
-      audioSrc: "/audio/placeholder-loop.mp3",
-      tracklist: [
-        { time: "00:00:00", artist: "Teodor K", title: "Glass Loop", label: "Rille" },
-        { time: "00:09:15", artist: "Ansel Roy", title: "Half Light", label: "Kontur" },
-        { time: "00:18:40", artist: "ID", title: "ID" },
-        { time: "00:27:55", artist: "Halden", title: "Low Ceiling", label: "Halde" },
-      ],
-    },
-    {
-      id: "unterdeck-live",
-      title: "Live at Unterdeck",
-      date: "2026-06-21",
-      duration: "2:14:03",
-      bpm: "127–131",
-      recordedAt: "Unterdeck, Berlin",
-      platform: "mixcloud",
-      url: "https://www.mixcloud.com/your-handle/live-at-unterdeck/",
-      audioSrc: "/audio/placeholder-loop.mp3",
-      tracklist: [
-        { time: "00:00:00", artist: "Ines Marr", title: "Corridor", label: "Vinyl only" },
-        { time: "00:11:30", artist: "Davor Ilic", title: "Pulse Width", label: "Kontur" },
-        { time: "00:22:10", artist: "Orlen", title: "Nine Rooms", label: "Halde" },
-        { time: "00:34:45", artist: "ID", title: "ID" },
-      ],
-    },
-  ] as Mix[],
+  mixes: [] as Mix[], // TODO Bruno: empty for now — send 1-3 real SoundCloud/Mixcloud mix links (plus date/duration/tracklist if you have them)
 
   /* ── Dates ────────────────────────────────────────────── */
   /** Any order. Upcoming / past are sorted and split automatically. */
-  gigs: [
-    { date: "2027-03-13", venue: "Sala Norte", event: "Kontur Label Night", city: "Barcelona", country: "ES", ticketUrl: "https://ra.co/" },
-    { date: "2027-02-06", venue: "Hall B", city: "Amsterdam", country: "NL", ticketUrl: "https://ra.co/" },
-    { date: "2027-01-16", venue: "Basement 9", city: "New York", country: "US", ticketUrl: "https://ra.co/" },
-    { date: "2026-12-31", venue: "Kiln", event: "NYE, all night long", city: "Miami", country: "US", ticketUrl: "https://ra.co/" },
-    { date: "2026-12-19", venue: "Kiln", event: "Residency", city: "Miami", country: "US" },
-    { date: "2026-11-14", venue: "Kiln", event: "Residency", city: "Miami", country: "US" },
-    { date: "2026-10-24", venue: "Máquina", city: "Bogotá", country: "CO" },
-    { date: "2026-09-12", venue: "Club Pendel", city: "Zürich", country: "CH" },
-    { date: "2026-08-01", venue: "Kiln", event: "Residency", city: "Miami", country: "US" },
-    { date: "2026-06-21", venue: "Unterdeck", city: "Berlin", country: "DE" },
-    { date: "2026-05-09", venue: "Hall B", city: "Amsterdam", country: "NL" },
-    { date: "2026-03-28", venue: "Sala Norte", city: "Barcelona", country: "ES" },
-    { date: "2026-02-14", venue: "Basement 9", city: "New York", country: "US" },
-  ] as Gig[],
+  gigs: [] as Gig[], // TODO Bruno: empty for now — send real upcoming/past gig dates
 
   /* ── Video ────────────────────────────────────────────── */
   video: {
     platform: "youtube" as "youtube" | "vimeo",
     /** The video ID only, not the full URL */
-    id: "VIDEO_ID_HERE",
-    title: "Live at Kiln, Miami",
-    meta: "Closing set / November 2026",
+    id: "7Q3j7GsvtZw",
+    title: "Live Set",
+    meta: "", // TODO Bruno: send venue/date for this clip if you want it labeled
     poster: "/photos/video-poster.jpg",
   },
 
   /* ── Photos ───────────────────────────────────────────── */
   /** 4–6 photos. Colour photos are rendered black-and-white automatically. */
   photos: [
-    { src: "/photos/press-01.jpg", hires: "/press/press-01-hires.jpg", alt: "Placeholder press photo 1", credit: "Photographer Name", width: 1600, height: 1200 },
-    { src: "/photos/press-02.jpg", hires: "/press/press-02-hires.jpg", alt: "Placeholder press photo 2", credit: "Photographer Name", width: 1200, height: 1500 },
-    { src: "/photos/press-03.jpg", hires: "/press/press-03-hires.jpg", alt: "Placeholder press photo 3", credit: "Photographer Name", width: 1200, height: 1500 },
-    { src: "/photos/press-04.jpg", hires: "/press/press-04-hires.jpg", alt: "Placeholder press photo 4", credit: "Photographer Name", width: 1600, height: 1067 },
-    { src: "/photos/press-05.jpg", hires: "/press/press-05-hires.jpg", alt: "Placeholder press photo 5", credit: "Photographer Name", width: 1200, height: 1500 },
-    { src: "/photos/press-06.jpg", hires: "/press/press-06-hires.jpg", alt: "Placeholder press photo 6", credit: "Photographer Name", width: 1600, height: 1200 },
+    { src: "/photos/press-01.jpg", hires: "/press/press-01-hires.jpg", alt: "Bruno Limma performing live", credit: "TODO: photographer credit", width: 1365, height: 2048 },
+    { src: "/photos/press-02.jpg", hires: "/press/press-02-hires.jpg", alt: "Bruno Limma portrait", credit: "TODO: photographer credit", width: 1320, height: 1728 },
+    { src: "/photos/press-03.jpg", hires: "/press/press-03-hires.jpg", alt: "Bruno Limma digging through vinyl", credit: "TODO: photographer credit", width: 2048, height: 1365 },
   ] as Photo[],
 
   /* ── Links ────────────────────────────────────────────── */
   socials: [
-    { platform: "instagram", label: "Instagram", url: "https://instagram.com/your-handle" },
-    { platform: "soundcloud", label: "SoundCloud", url: "https://soundcloud.com/your-handle" },
-    { platform: "ra", label: "Resident Advisor", url: "https://ra.co/dj/your-handle" },
-    { platform: "beatport", label: "Beatport", url: "https://www.beatport.com/artist/your-handle/000000" },
-    { platform: "spotify", label: "Spotify", url: "https://open.spotify.com/artist/your-id" },
-    { platform: "youtube", label: "YouTube", url: "https://youtube.com/@your-handle" },
-  ] as Social[],
+    { platform: "soundcloud", label: "SoundCloud", url: "https://soundcloud.com/brunolimma" },
+    { platform: "ra", label: "Resident Advisor", url: "https://ra.co/dj/brunolimma" },
+  ] as Social[], // TODO Bruno: send Instagram/Beatport/Spotify/YouTube handles if you want those added too
 
   /* ── Press kit ────────────────────────────────────────── */
   press: {
