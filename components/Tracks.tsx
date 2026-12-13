@@ -1,22 +1,79 @@
+"use client";
+
+import { useState } from "react";
 import Image from "next/image";
 import type { ExternalTrack, SpotifyTrack } from "@/content/artist";
 import { Reveal } from "./Motion";
 
-type Card = {
-  key: string;
-  title: string;
-  artist: string;
-  cover: string;
-  url: string;
-  linkLabel: string;
-};
-
 /**
- * All individual tracks (Spotify or Lyra) render as one uniform cover-art
- * card — title, artist, "Listen on <platform>" link. No embedded players:
- * Lyra has none available, so Spotify tracks match that same plain style
- * for a consistent look across the whole row.
+ * Spotify tracks: same cover-art card as everything else, but it's a button
+ * — tap it and the card swaps in-place for the real Spotify player (full
+ * track, no login wall to start). Lyra tracks stay plain link-out cards:
+ * Lyra has no embeddable player to swap in.
  */
+function SpotifyCard({ t }: { t: SpotifyTrack }) {
+  const [playing, setPlaying] = useState(false);
+
+  if (playing) {
+    return (
+      <iframe
+        title={t.title}
+        src={`https://open.spotify.com/embed/track/${t.id}?utm_source=generator&autoplay=1`}
+        width="100%"
+        height="80"
+        frameBorder={0}
+        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+        loading="lazy"
+        style={{ borderRadius: 12 }}
+      />
+    );
+  }
+
+  return (
+    <button
+      type="button"
+      onClick={() => setPlaying(true)}
+      className="group flex w-full items-center gap-3 border border-line p-2 text-left transition-colors duration-500 hover:border-accent"
+      style={{ height: 80 }}
+    >
+      <span className="relative block h-14 w-14 shrink-0 overflow-hidden">
+        <Image src={t.cover} alt="" fill sizes="56px" className="object-cover" unoptimized />
+        <span className="absolute inset-0 grid place-items-center bg-black/30 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+          <svg width="14" height="14" viewBox="0 0 12 12" aria-hidden>
+            <path d="M1 0l10 6-10 6z" fill="white" />
+          </svg>
+        </span>
+      </span>
+      <span className="min-w-0">
+        <span className="block truncate text-sm font-semibold leading-tight">{t.title}</span>
+        <span className="meta mt-0.5 block truncate text-muted">{t.artist}</span>
+        <span className="meta mt-0.5 block text-accent">Play preview</span>
+      </span>
+    </button>
+  );
+}
+
+function ExternalCard({ t }: { t: ExternalTrack }) {
+  return (
+    <a
+      href={t.url}
+      target="_blank"
+      rel="noreferrer"
+      className="flex items-center gap-3 border border-line p-2 transition-colors duration-500 hover:border-accent"
+      style={{ height: 80 }}
+    >
+      <span className="relative block h-14 w-14 shrink-0 overflow-hidden">
+        <Image src={t.cover} alt="" fill sizes="56px" className="object-cover" unoptimized />
+      </span>
+      <span className="min-w-0">
+        <span className="block truncate text-sm font-semibold leading-tight">{t.title}</span>
+        <span className="meta mt-0.5 block truncate text-muted">{t.artist}</span>
+        <span className="meta mt-0.5 block text-accent">Listen on Lyra ↗</span>
+      </span>
+    </a>
+  );
+}
+
 export function Tracks({
   tracks,
   externalTracks = [],
@@ -24,46 +81,19 @@ export function Tracks({
   tracks: SpotifyTrack[];
   externalTracks?: ExternalTrack[];
 }) {
-  const cards: Card[] = [
-    ...tracks.map((t) => ({
-      key: t.id,
-      title: t.title,
-      artist: t.artist,
-      cover: t.cover,
-      url: `https://open.spotify.com/track/${t.id}`,
-      linkLabel: "Listen on Spotify",
-    })),
-    ...externalTracks.map((t) => ({
-      key: t.url,
-      title: t.title,
-      artist: t.artist,
-      cover: t.cover,
-      url: t.url,
-      linkLabel: "Listen on Lyra",
-    })),
-  ];
-
   return (
     <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-      {cards.map((c) => (
-        <li key={c.key}>
+      {tracks.map((t) => (
+        <li key={t.id}>
           <Reveal>
-            <a
-              href={c.url}
-              target="_blank"
-              rel="noreferrer"
-              className="flex items-center gap-3 border border-line p-2 transition-colors duration-500 hover:border-accent"
-              style={{ height: 80 }}
-            >
-              <span className="relative block h-14 w-14 shrink-0 overflow-hidden">
-                <Image src={c.cover} alt="" fill sizes="56px" className="object-cover" unoptimized />
-              </span>
-              <span className="min-w-0">
-                <span className="block truncate text-sm font-semibold leading-tight">{c.title}</span>
-                <span className="meta mt-0.5 block truncate text-muted">{c.artist}</span>
-                <span className="meta mt-0.5 block text-accent">{c.linkLabel} ↗</span>
-              </span>
-            </a>
+            <SpotifyCard t={t} />
+          </Reveal>
+        </li>
+      ))}
+      {externalTracks.map((t) => (
+        <li key={t.url}>
+          <Reveal>
+            <ExternalCard t={t} />
           </Reveal>
         </li>
       ))}
