@@ -14,6 +14,14 @@ export type Track = {
   label?: string;
 };
 
+export type SpotifyTrack = {
+  /** The Spotify track ID only, not the full URL */
+  id: string;
+  title: string;
+  /** Optional Beatport purchase link, shown as a "Buy" CTA next to the player */
+  beatportUrl?: string;
+};
+
 export type Mix = {
   id: string;
   title: string;
@@ -133,6 +141,16 @@ export const artist = {
   /* ── Mixes ────────────────────────────────────────────── */
   /** The FIRST mix is the "latest mix" played from the hero button. */
   mixes: [] as Mix[], // TODO Bruno: empty for now — send 1-3 real SoundCloud/Mixcloud mix links (plus date/duration/tracklist if you have them)
+
+  /* ── Tracks (individual releases) ───────────────────────── */
+  /** Spotify embeds for individual released tracks (not mixes). */
+  tracks: [
+    { id: "0RPHZpm6CqjnINykO0E98Y", title: "Silence - Elizabeth Vocal Mix" },
+    { id: "6Vh0kNPdoXDo7fjfQqyfEM", title: "Jhon 316 - Original Mix" },
+    { id: "31ewahhxr7Iu3Xp5kaU8nY", title: "Little Helper 169-3" },
+    { id: "4YUey31FFa5MzkKgDqyLcS", title: "Luv Kik" },
+    { id: "1vFyuRok4GimSyvM6YpE5e", title: "Charlie - Original Mix" },
+  ] as SpotifyTrack[], // TODO Bruno: send Beatport links per track if you want a "Buy" button next to each
 
   /* ── Dates ────────────────────────────────────────────── */
   /** Any order. Upcoming / past are sorted and split automatically. */

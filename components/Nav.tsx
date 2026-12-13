@@ -5,6 +5,7 @@ import { Magnetic } from "./Motion";
 
 export const SECTIONS = [
   { id: "listen", label: "Listen" },
+  { id: "tracks", label: "Tracks" },
   { id: "about", label: "About" },
   { id: "video", label: "Video" },
   { id: "gallery", label: "Gallery" },
@@ -26,7 +27,7 @@ export function Nav() {
         </Link>
 
         <ul className="hidden items-center gap-6 lg:flex">
-          {SECTIONS.slice(0, 4).map((s, i) => (
+          {SECTIONS.slice(0, 5).map((s, i) => (
             <li key={s.id}>
               <Magnetic>
                 <Link
