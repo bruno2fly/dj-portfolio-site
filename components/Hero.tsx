@@ -42,14 +42,10 @@ export function Hero() {
         </div>
       )}
 
-      <div className="meta flex justify-between gap-4 text-muted">
-        <p>
+      <div className="meta flex justify-end gap-4 text-muted">
+        <p className="text-right">
           {artist.city}, {artist.country}
           <span className="hidden sm:inline"> · {artist.coordinates}</span>
-        </p>
-        <p className="text-right">
-          {artist.genre}
-          <span className="hidden sm:inline"> · {artist.subStyle}</span>
         </p>
       </div>
 

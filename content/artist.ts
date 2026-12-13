@@ -106,7 +106,7 @@ export const artist = {
     /** The single accent colour. Acid green "#C6FF00" or signal red "#FF3B1F". */
     accent: "#C6FF00",
     /** Custom crosshair cursor on desktop */
-    crosshairCursor: true,
+    crosshairCursor: false,
   },
 
   /* ── Bio ──────────────────────────────────────────────── */

@@ -7,11 +7,9 @@ import { Reveal } from "./Motion";
 export function About({
   short,
   long,
-  venues,
 }: {
   short: string;
   long: string[];
-  venues: string[];
 }) {
   const [open, setOpen] = useState(false);
   const id = useId();
@@ -51,20 +49,6 @@ export function About({
             </m.div>
           )}
         </AnimatePresence>
-      </Reveal>
-
-      <Reveal className="mt-16">
-        <h3 className="meta text-muted">Played at</h3>
-        <ul className="mt-4 flex flex-wrap border-l border-t border-line">
-          {venues.map((v) => (
-            <li
-              key={v}
-              className="grow border-b border-r border-line px-4 py-4 text-center text-lg font-bold uppercase tracking-[-0.03em] md:px-6 md:text-xl"
-            >
-              {v}
-            </li>
-          ))}
-        </ul>
       </Reveal>
     </div>
   );
