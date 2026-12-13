@@ -22,6 +22,17 @@ export type SpotifyTrack = {
   beatportUrl?: string;
 };
 
+export type ExternalTrack = {
+  title: string;
+  /** e.g. "Bruno Limma" or the VA compilation credit */
+  artist: string;
+  /** Public store/listen page (no embeddable player available) */
+  url: string;
+  /** Public cover art URL */
+  cover: string;
+  source: "lyra";
+};
+
 export type Mix = {
   id: string;
   title: string;
@@ -150,7 +161,33 @@ export const artist = {
     { id: "31ewahhxr7Iu3Xp5kaU8nY", title: "Little Helper 169-3" },
     { id: "4YUey31FFa5MzkKgDqyLcS", title: "Luv Kik" },
     { id: "1vFyuRok4GimSyvM6YpE5e", title: "Charlie - Original Mix" },
+    { id: "05JA8viWFPIdjaaSQKpeDI", title: "Zone 1 - Bruno Limma Remix" },
   ] as SpotifyTrack[], // TODO Bruno: send Beatport links per track if you want a "Buy" button next to each
+
+  /** Tracks only available on Lyra (no embeddable player there — "Listen" links out). */
+  externalTracks: [
+    {
+      title: "More or Less",
+      artist: "Bruno Limma",
+      url: "https://www.lyramusic.io/artist/bruno-limma/album/more-or-less/track/a1-more-or-less",
+      cover: "https://dq3pcifhwpeh3.cloudfront.net/90ed9c04-ef77-4e6c-9955-af245f61b5fb/image/788a8591d0939e5d5967d17e74feb87e48a09b53.jpg",
+      source: "lyra",
+    },
+    {
+      title: "Less Is More",
+      artist: "Bruno Limma",
+      url: "https://www.lyramusic.io/artist/bruno-limma/album/more-or-less/track/b2-less-is-more",
+      cover: "https://dq3pcifhwpeh3.cloudfront.net/90ed9c04-ef77-4e6c-9955-af245f61b5fb/image/788a8591d0939e5d5967d17e74feb87e48a09b53.jpg",
+      source: "lyra",
+    },
+    {
+      title: "Brasileiridade",
+      artist: "Bruno Limma (on Del Sur 001 VA, Kaminantes)",
+      url: "https://www.lyramusic.io/artist/kaminantes/album/del-sur-001-va/track/20-bruno-limma-brasileiridade-master-1-2",
+      cover: "https://dq3pcifhwpeh3.cloudfront.net/1ca23d6e-a35f-477e-90cf-d9d9cc6bed77/image/0f8fd3c3aaa471a7b54f2d75e409711872dcc1a1.jpg",
+      source: "lyra",
+    },
+  ] as ExternalTrack[],
 
   /* ── Dates ────────────────────────────────────────────── */
   /** Any order. Upcoming / past are sorted and split automatically. */

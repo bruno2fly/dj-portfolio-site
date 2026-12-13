@@ -20,8 +20,13 @@ export default function Home() {
         <Listen mixes={artist.mixes.slice(0, 3)} accent={artist.theme.accent} />
       </Section>
 
-      <Section id="tracks" index={2} title="Tracks" aside={`${artist.tracks.length} tracks`}>
-        <Tracks tracks={artist.tracks} />
+      <Section
+        id="tracks"
+        index={2}
+        title="Tracks"
+        aside={`${artist.tracks.length + artist.externalTracks.length} tracks`}
+      >
+        <Tracks tracks={artist.tracks} externalTracks={artist.externalTracks} />
       </Section>
 
       <Section id="about" index={3} title="About" aside={`${artist.city}, ${artist.country}`}>
