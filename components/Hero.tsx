@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { artist } from "@/content/artist";
 import { shortDate } from "@/lib/gigs";
+import { BrandSocials } from "./BrandSocials";
 import { PlayButton } from "./PlayButton";
 import { Pulse } from "./Pulse";
 
@@ -75,6 +76,9 @@ export function Hero() {
                 </p>
               </>
             )}
+          </div>
+          <div className="col-span-4 md:col-span-12">
+            <BrandSocials />
           </div>
         </div>
       </div>

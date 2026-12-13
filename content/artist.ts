@@ -176,7 +176,9 @@ export const artist = {
   socials: [
     { platform: "soundcloud", label: "SoundCloud", url: "https://soundcloud.com/brunolimma" },
     { platform: "ra", label: "Resident Advisor", url: "https://ra.co/dj/brunolimma" },
-  ] as Social[], // TODO Bruno: send Instagram/Beatport/Spotify/YouTube handles if you want those added too
+    { platform: "instagram", label: "Instagram", url: "https://www.instagram.com/brunolimmamusik/" },
+    { platform: "spotify", label: "Spotify", url: "https://open.spotify.com/artist/0Nd4mLD7BODMSr4dfWDQBH" },
+  ] as Social[], // TODO Bruno: send Beatport/YouTube handles if you want those added too
 
   /* ── Press kit ────────────────────────────────────────── */
   press: {
