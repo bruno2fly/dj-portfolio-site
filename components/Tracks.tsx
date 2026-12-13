@@ -9,7 +9,7 @@ import { Reveal } from "./Motion";
  */
 export function Tracks({ tracks }: { tracks: SpotifyTrack[] }) {
   return (
-    <ul className="flex flex-col gap-4">
+    <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2">
       {tracks.map((t) => (
         <li key={t.id}>
           <Reveal>
@@ -17,7 +17,7 @@ export function Tracks({ tracks }: { tracks: SpotifyTrack[] }) {
               title={t.title}
               src={`https://open.spotify.com/embed/track/${t.id}?utm_source=generator`}
               width="100%"
-              height="152"
+              height="80"
               frameBorder={0}
               allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
               loading="lazy"
