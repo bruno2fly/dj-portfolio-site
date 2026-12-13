@@ -18,6 +18,10 @@ export type SpotifyTrack = {
   /** The Spotify track ID only, not the full URL */
   id: string;
   title: string;
+  /** Artist credit shown under the title, e.g. "Bruno Limma" */
+  artist: string;
+  /** Public cover art URL (from Spotify's oEmbed thumbnail) */
+  cover: string;
   /** Optional Beatport purchase link, shown as a "Buy" CTA next to the player */
   beatportUrl?: string;
 };
@@ -156,12 +160,42 @@ export const artist = {
   /* ── Tracks (individual releases) ───────────────────────── */
   /** Spotify embeds for individual released tracks (not mixes). */
   tracks: [
-    { id: "0RPHZpm6CqjnINykO0E98Y", title: "Silence - Elizabeth Vocal Mix" },
-    { id: "6Vh0kNPdoXDo7fjfQqyfEM", title: "Jhon 316 - Original Mix" },
-    { id: "31ewahhxr7Iu3Xp5kaU8nY", title: "Little Helper 169-3" },
-    { id: "4YUey31FFa5MzkKgDqyLcS", title: "Luv Kik" },
-    { id: "1vFyuRok4GimSyvM6YpE5e", title: "Charlie - Original Mix" },
-    { id: "05JA8viWFPIdjaaSQKpeDI", title: "Zone 1 - Bruno Limma Remix" },
+    {
+      id: "0RPHZpm6CqjnINykO0E98Y",
+      title: "Silence - Elizabeth Vocal Mix",
+      artist: "Bruno Limma",
+      cover: "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e0277a7a580671d9898e83d04e7",
+    },
+    {
+      id: "6Vh0kNPdoXDo7fjfQqyfEM",
+      title: "Jhon 316 - Original Mix",
+      artist: "Bruno Limma",
+      cover: "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e024101f22227f8c43e509a2198",
+    },
+    {
+      id: "31ewahhxr7Iu3Xp5kaU8nY",
+      title: "Little Helper 169-3",
+      artist: "Bruno Limma",
+      cover: "https://i.scdn.co/image/7e23d703737894ad65f55d0c7ee2173a2e766927",
+    },
+    {
+      id: "4YUey31FFa5MzkKgDqyLcS",
+      title: "Luv Kik",
+      artist: "Bruno Limma",
+      cover: "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e023d9724452b0a6498e230ac27",
+    },
+    {
+      id: "1vFyuRok4GimSyvM6YpE5e",
+      title: "Charlie - Original Mix",
+      artist: "Bruno Limma",
+      cover: "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02fca8f494e339fb4407ac4812",
+    },
+    {
+      id: "05JA8viWFPIdjaaSQKpeDI",
+      title: "Zone 1 - Bruno Limma Remix",
+      artist: "Antony PL, Bruno Limma",
+      cover: "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e025ebb8c738a7d1f8705d05d23",
+    },
   ] as SpotifyTrack[], // TODO Bruno: send Beatport links per track if you want a "Buy" button next to each
 
   /** Tracks only available on Lyra (no embeddable player there — "Listen" links out). */
