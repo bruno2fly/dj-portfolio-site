@@ -31,8 +31,12 @@ export default function Home() {
         <About short={artist.bio.short} long={artist.bio.long} venues={artist.venues} />
       </Section>
 
-      <Section id="video" index={4} title="Video">
-        <Video {...artist.video} />
+      <Section id="video" index={4} title="Video" aside={`${artist.videos.length} clips`}>
+        <div className="flex flex-col gap-12">
+          {artist.videos.map((clip) => (
+            <Video key={clip.id} {...clip} />
+          ))}
+        </div>
       </Section>
 
       <Section id="gallery" index={5} title="Gallery" aside={`${artist.photos.length} photos`}>

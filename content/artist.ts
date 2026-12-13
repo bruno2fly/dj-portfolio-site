@@ -57,6 +57,15 @@ export type Photo = {
   height: number;
 };
 
+export type VideoClip = {
+  platform: "youtube" | "vimeo";
+  /** The video ID only, not the full URL */
+  id: string;
+  title: string;
+  meta: string;
+  poster: string;
+};
+
 export type SocialPlatform =
   | "instagram"
   | "soundcloud"
@@ -130,14 +139,30 @@ export const artist = {
   gigs: [] as Gig[], // TODO Bruno: empty for now — send real upcoming/past gig dates
 
   /* ── Video ────────────────────────────────────────────── */
-  video: {
-    platform: "youtube" as "youtube" | "vimeo",
-    /** The video ID only, not the full URL */
-    id: "7Q3j7GsvtZw",
-    title: "Live Set",
-    meta: "", // TODO Bruno: send venue/date for this clip if you want it labeled
-    poster: "/photos/video-poster.jpg",
-  },
+  /** Any number of clips. First one shows first. */
+  videos: [
+    {
+      platform: "youtube",
+      id: "7Q3j7GsvtZw",
+      title: "Live Set",
+      meta: "", // TODO Bruno: send venue/date for this clip if you want it labeled
+      poster: "/photos/video-poster.jpg",
+    },
+    {
+      platform: "youtube",
+      id: "dHX56vtmkoc",
+      title: "Bruno Limma — ar:kive in-store",
+      meta: "1:33:38",
+      poster: "/photos/video-poster-2.jpg",
+    },
+    {
+      platform: "youtube",
+      id: "ot2deUKwmuQ",
+      title: "Live DJ Set — Mad Radio New York",
+      meta: "1:47:03 · House, Deep House",
+      poster: "/photos/video-poster-3.jpg",
+    },
+  ] as VideoClip[],
 
   /* ── Photos ───────────────────────────────────────────── */
   /** 4–6 photos. Colour photos are rendered black-and-white automatically. */
