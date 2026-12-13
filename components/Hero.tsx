@@ -14,13 +14,13 @@ export function Hero() {
   return (
     <section
       aria-label="Introduction"
-      className="shell relative flex min-h-[100svh] flex-col justify-between overflow-hidden pb-6 pt-[calc(var(--nav-h)+1.25rem)]"
+      className="shell relative flex flex-col overflow-hidden pb-10 pt-[calc(var(--nav-h)+1.25rem)] md:min-h-[100svh] md:justify-between md:pb-6"
     >
       {heroPhoto && (
         <div className="pointer-events-none absolute inset-0 -z-10">
           {/* Smaller framed photo, right side only — masked on its left edge so it blends into the dark background instead of a hard cut */}
           <div
-            className="grain absolute right-0 top-[8%] h-[62%] w-[34%] min-w-[260px] overflow-hidden md:top-[6%] md:h-[72%]"
+            className="grain absolute right-0 top-[11svh] h-[38svh] w-[52%] min-w-[220px] overflow-hidden md:top-[6%] md:h-[72%] md:w-[34%] md:min-w-[260px]"
             style={{
               WebkitMaskImage: "linear-gradient(to right, transparent, black 38%)",
               maskImage: "linear-gradient(to right, transparent, black 38%)",
@@ -49,7 +49,7 @@ export function Hero() {
         </p>
       </div>
 
-      <div>
+      <div className="mt-[50svh] md:mt-0">
         <h1
           className="display -ml-[0.04em] whitespace-nowrap"
           style={{ fontSize: `min(${vw.toFixed(2)}vw, 24rem)` }}
