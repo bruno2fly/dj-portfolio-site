@@ -27,13 +27,9 @@ export function Gallery({ photos }: { photos: Photo[] }) {
                     alt={p.alt}
                     fill
                     sizes="(min-width: 768px) 45vw, 100vw"
-                    className="object-cover grayscale contrast-125"
+                    className="object-cover"
                   />
                 </div>
-                <figcaption className="meta mt-2 flex justify-between gap-4 text-muted">
-                  <span>P—{String(i + 1).padStart(2, "0")}</span>
-                  <span>Photo: {p.credit}</span>
-                </figcaption>
               </figure>
             </Reveal>
           </li>
