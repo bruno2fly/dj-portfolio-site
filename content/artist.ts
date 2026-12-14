@@ -120,7 +120,7 @@ export const artist = {
   /** One-line positioning used on the EPK */
   positioning:
     "Deep, hypnotic grooves with precise selection — immersive sets built for discerning dance floors worldwide.",
-  bookingEmail: "booking@your-domain.com", // TODO Bruno: send me the real booking inbox to use
+  bookingEmail: "booking@brunolimma.com",
   /** Used when NEXT_PUBLIC_SITE_URL is not set */
   siteUrl: "https://dj-site-three.vercel.app",
 
