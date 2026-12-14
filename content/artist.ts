@@ -155,7 +155,27 @@ export const artist = {
 
   /* ── Mixes ────────────────────────────────────────────── */
   /** The FIRST mix is the "latest mix" played from the hero button. */
-  mixes: [] as Mix[], // TODO Bruno: empty for now — send 1-3 real SoundCloud/Mixcloud mix links (plus date/duration/tracklist if you have them)
+  mixes: [
+    {
+      id: "troally-038",
+      title: "038: Bruno Limma",
+      date: "2015-07-08",
+      duration: "59:52",
+      platform: "soundcloud",
+      url: "https://soundcloud.com/troally/bruno-limma",
+      tracklist: [],
+    },
+    {
+      id: "mothership-d-edge",
+      title: "Bruno Limma - Mothership (D-EDGE)",
+      date: "2014-10-11",
+      recordedAt: "Oct 4, 2014 · D-EDGE, São Paulo",
+      duration: "1:54:00",
+      platform: "soundcloud",
+      url: "https://soundcloud.com/brunolimma/bruno-limma-mothership-d-edge-04102014",
+      tracklist: [],
+    },
+  ] as Mix[],
 
   /* ── Tracks (individual releases) ───────────────────────── */
   /** Spotify embeds for individual released tracks (not mixes). */
