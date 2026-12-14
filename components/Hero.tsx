@@ -49,7 +49,7 @@ export function Hero() {
         </p>
       </div>
 
-      <div className="mt-[50svh] md:mt-0">
+      <div className="mt-8 md:mt-0">
         <h1
           className="display -ml-[0.04em] whitespace-nowrap"
           style={{ fontSize: `min(${vw.toFixed(2)}vw, 24rem)` }}
